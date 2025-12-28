@@ -83,12 +83,12 @@ class WasteSelectionScreen extends StatelessWidget {
                     return TweenAnimationBuilder<double>(
                       tween: Tween(begin: 0.0, end: 1.0),
                       duration: Duration(milliseconds: 400 + (index * 100)),
-                      curve: Curves.easeOutBack,
+                      curve: Curves.easeOutCubic,
                       builder: (context, value, child) {
                         return Transform.scale(
                           scale: value,
                           child: Opacity(
-                            opacity: value,
+                            opacity: value.clamp(0.0, 1.0),
                             child: _WasteTypeCard(wasteType: wasteType),
                           ),
                         );
@@ -115,7 +115,7 @@ class _WasteTypeCard extends StatefulWidget {
 }
 
 class _WasteTypeCardState extends State<_WasteTypeCard>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late AnimationController _controller;
   late AnimationController _entryController;
   late Animation<double> _scaleAnimation;
@@ -140,7 +140,7 @@ class _WasteTypeCardState extends State<_WasteTypeCard>
     );
     _entryAnimation = CurvedAnimation(
       parent: _entryController,
-      curve: Curves.easeOutBack,
+      curve: Curves.easeOutCubic,
     );
     _entryController.forward();
   }

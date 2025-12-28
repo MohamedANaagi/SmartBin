@@ -98,6 +98,18 @@ class _QRScanScreenState extends State<QRScanScreen> {
     );
   }
 
+  Future<void> _skipConnection() async {
+    final provider = Provider.of<AppProvider>(context, listen: false);
+    await provider.skipConnectionForTesting();
+
+    if (mounted) {
+      Navigator.of(context).pop();
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => WasteSelectionScreen()),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -106,6 +118,18 @@ class _QRScanScreenState extends State<QRScanScreen> {
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
         elevation: 0,
+        actions: [
+          TextButton(
+            onPressed: _skipConnection,
+            child: Text(
+              'تخطي للاختبار',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
       ),
       body: Stack(
         children: [
@@ -218,14 +242,12 @@ class _SuccessConnectionDialogState extends State<_SuccessConnectionDialog>
       duration: Duration(milliseconds: 2000),
     );
 
-    _scaleAnimation = Tween<double>(begin: 0.0, end: 1.0)
-        .chain(CurveTween(curve: Curves.elasticOut))
-        .animate(
-          CurvedAnimation(
-            parent: _controller,
-            curve: Interval(0.0, 0.6, curve: Curves.elasticOut),
-          ),
-        );
+    _scaleAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Interval(0.0, 0.6, curve: Curves.easeOutCubic),
+      ),
+    );
 
     _rotationAnimation = Tween<double>(begin: 0.0, end: 2 * 3.14159).animate(
       CurvedAnimation(

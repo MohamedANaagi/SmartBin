@@ -34,8 +34,10 @@ class _HomeScreenState extends State<HomeScreen>
       duration: Duration(milliseconds: 600),
     );
     _pointsScaleAnimation = Tween<double>(begin: 1.0, end: 1.3)
-        .chain(CurveTween(curve: Curves.elasticOut))
-        .animate(_pointsAnimationController);
+        .animate(CurvedAnimation(
+          parent: _pointsAnimationController,
+          curve: Curves.easeOutCubic,
+        ));
   }
 
   @override
@@ -171,12 +173,12 @@ class _HomeScreenState extends State<HomeScreen>
                             TweenAnimationBuilder<double>(
                               tween: Tween(begin: 0.0, end: 1.0),
                               duration: Duration(milliseconds: 800),
-                              curve: Curves.easeOutBack,
+                              curve: Curves.easeOutCubic,
                               builder: (context, value, child) {
                                 return Transform.scale(
                                   scale: value,
                                   child: Opacity(
-                                    opacity: value,
+                                    opacity: value.clamp(0.0, 1.0),
                                     child: Container(
                                       margin: EdgeInsets.symmetric(horizontal: 20),
                                       padding: EdgeInsets.all(20),

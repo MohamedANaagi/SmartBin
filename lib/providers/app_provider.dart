@@ -73,5 +73,16 @@ class AppProvider with ChangeNotifier {
     await _storageService.addPoints(10);
     await _loadPoints();
   }
+
+  Future<void> skipConnectionForTesting() async {
+    // إنشاء جهاز وهمي للاختبار
+    _connectedDevice = BinDevice(
+      id: 'test-device-001',
+      name: 'جهاز اختبار',
+      bluetoothAddress: '00:00:00:00:00:00',
+    );
+    await _storageService.saveConnectedDevice(_connectedDevice!.id);
+    notifyListeners();
+  }
 }
 

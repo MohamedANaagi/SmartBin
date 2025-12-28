@@ -121,12 +121,12 @@ class _DisposalConfirmationScreenState
               TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0.0, end: 1.0),
                 duration: Duration(milliseconds: 800),
-                curve: Curves.easeOutBack,
+                curve: Curves.easeOutCubic,
                 builder: (context, value, child) {
                   return Transform.scale(
                     scale: value,
                     child: Opacity(
-                      opacity: value,
+                      opacity: value.clamp(0.0, 1.0),
                       child: SizedBox(
                         height: 300,
                         child: Stack(
@@ -165,7 +165,7 @@ class _DisposalConfirmationScreenState
                                   TweenAnimationBuilder<double>(
                                     tween: Tween(begin: 0.0, end: 1.0),
                                     duration: Duration(milliseconds: 1000),
-                                    curve: Curves.elasticOut,
+                                    curve: Curves.easeOutCubic,
                                     builder: (context, iconValue, child) {
                                       return Transform.scale(
                                         scale: iconValue,
@@ -193,7 +193,7 @@ class _DisposalConfirmationScreenState
                             // Open lid animation
                             AnimatedPositioned(
                               duration: Duration(milliseconds: 500),
-                              curve: Curves.easeOutBack,
+                              curve: Curves.easeOutCubic,
                               top: _isDisposed ? -100 : 0,
                               child: Transform.rotate(
                                 angle: _isDisposed ? -0.5 : 0,
@@ -326,10 +326,9 @@ class _PointsEarnedDialogState extends State<_PointsEarnedDialog>
     );
 
     _scaleAnimation = Tween<double>(begin: 0.0, end: 1.0)
-        .chain(CurveTween(curve: Curves.elasticOut))
         .animate(CurvedAnimation(
       parent: _controller,
-      curve: Interval(0.0, 0.6, curve: Curves.elasticOut),
+      curve: Interval(0.0, 0.6, curve: Curves.easeOutCubic),
     ));
 
     _rotationAnimation = Tween<double>(begin: 0.0, end: 2 * 3.14159)
